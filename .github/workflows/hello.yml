@@ -17,6 +17,6 @@ jobs:
         run: |
           date
 
-      - name: Run ls
+      - name: Run ls -l
         run: |
           ls -l
