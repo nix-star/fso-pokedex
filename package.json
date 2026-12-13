@@ -5,9 +5,10 @@
   "main": "src/index.js",
   "scripts": {
     "start": "webpack-dev-server --open --mode development --port 8080",
+    "start:e2e": "webpack-dev-server --mode development --port 8080",
     "start-prod": "node app.js",
     "test": "jest",
-    "test:e2e": "playwright test",
+    "test:e2e": "playwright test --project=chromium",
     "eslint": "eslint './**/*.{js,jsx}'",
     "build": "webpack --mode production"
   },
