@@ -9,7 +9,7 @@ primary_region = 'iad'
 [build]
 
 [deploy]
-  strategy = 'rolling'
+  strategy = 'canary'
 
 [env]
   PORT="5001"
