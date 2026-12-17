@@ -13,7 +13,7 @@ app.get('/health', (req, res) => {
 app.use(express.static('dist'))
 
 const start = async () => {
-  await app.listen(PORT)
+  await app.listen(PORT+1)
   console.log(`server started on port ${PORT}`)
 }
 
