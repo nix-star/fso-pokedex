@@ -16,6 +16,7 @@ jobs:
       - name: Custom message
         run: |
           echo "Use a different branch name to trigger this workflow"
+          echo "Merge should fail"
 
       - name: Run date
         run: |
