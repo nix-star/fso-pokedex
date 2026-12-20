@@ -35,8 +35,6 @@ jobs:
       - name: Trigger deployment
         if: ${{ github.event_name == 'push' }}
         run: curl ${{ secrets.RENDER_DEPLOY_HOOK }}
-      - name: Force fail
-        run: exit 1
       - name: Discord notification (success)
         if: success()
         uses: sarisia/actions-status-discord@v1
