@@ -37,3 +37,22 @@ jobs:
         run: curl ${{ secrets.RENDER_DEPLOY_HOOK }}
       - name: Force fail
         run: exit 1
+      - name: Discord notification (success)
+        if: success()
+        uses: sarisia/actions-status-discord@v1
+        with:
+          webhook: ${{ secrets.DISCORD_WEBHOOK }}
+          status: "Success"
+          title: "New version deployed"
+          description: "A new version has been successfully deployed!"
+      - name: Discord notification (failure)
+        if: failure()
+        uses: sarisia/actions-status-discord@v1
+        with:
+          webhook: ${{ secrets.DISCORD_WEBHOOK }}
+          status: "Failure"
+          title: "Build failed"
+          description: |
+            Commit: ${{ github.sha }}
+            Author: ${{ github.actor }}
+            Message: ${{ github.event.head_commit.message }}
