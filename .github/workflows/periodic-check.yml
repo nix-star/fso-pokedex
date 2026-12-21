@@ -3,7 +3,7 @@ name: Periodic Hello
 on:
   workflow_dispatch:
   schedule:
-    - cron: '*/5 * * * *'
+    - cron: '*/6 * * * *'
 
 jobs:
   health_check:
